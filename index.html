@@ -64,7 +64,7 @@
 <nav class="nav"><button id="navHome" class="active" onclick="show('home')">🏠<br>Home</button><button id="navMonths" onclick="show('months')">📅<br>Months</button><button id="navReports" onclick="show('reports')">📊<br>Reports</button></nav>
 <script>
 /* 1. Paste your deployed Apps Script /exec URL between the quotes below. */
-const API_URL = 'https://script.google.com/macros/s/AKfycbysm7zR87cOI3DhADKvYM7dKMrMnhuL2a70ma8C0cVhrNxUQgqyaO7xSTzhrvBoQRxJ/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbztnGEQcIataup8thfVgbcdrgT2jFOBcu5x9VStWbVEqxoOg8kzJDRMVGLJbJuoYbza/exec';
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const today = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
