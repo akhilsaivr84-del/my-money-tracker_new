@@ -3,26 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f2a4a">
+<meta name="theme-color" content="#0b8f5a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>My Money Tracker</title>
 <style>
-:root{--navy:#0f2a4a;--blue:#2563eb;--bg:#f3f5f9;--ink:#0f172a;--muted:#64748b;--line:#e5e9f0;--red:#dc2626;--green:#16a34a;--violet:#7c3aed}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.app{max-width:520px;margin:auto;min-height:100vh;padding:16px 16px 92px}.screen{display:none}.screen.active{display:block}.hero{background:linear-gradient(145deg,var(--navy),#1c4373);color:white;padding:22px;border-radius:20px;margin:12px 0 20px}.hero small{opacity:.75}.balance{font-size:40px;font-weight:750;margin-top:5px}.section{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:22px 3px 10px;text-transform:uppercase}.action,.card,.stat,.field,.list{background:white;border:1px solid var(--line);border-radius:16px}.action{width:100%;padding:15px;margin:8px 0;text-align:left;display:flex;align-items:center;gap:13px}.emoji{font-size:24px;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#eef2f9}.action b{display:block}.action small{color:var(--muted)}.top{display:flex;align-items:center;gap:12px;margin:5px 0 18px}.top button{width:44px;height:44px;border:0;border-radius:13px;background:white;font-size:21px}.top h2{font-size:20px;margin:0}.amount{background:white;border-radius:18px;text-align:center;padding:18px;margin-bottom:12px}.amount strong{display:block;font-size:48px}.date{display:block;margin:10px auto 16px;padding:10px;border:1px solid var(--line);border-radius:12px;background:white}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.keypad button{height:58px;border:0;border-radius:14px;background:white;font-size:24px}.primary{width:100%;padding:15px;border:0;border-radius:14px;background:var(--navy);color:white;font-size:17px;font-weight:700;margin-top:14px}.primary:disabled{opacity:.5}.categories{display:grid;grid-template-columns:1fr 1fr;gap:9px}.cat{background:white;border:2px solid transparent;border-radius:15px;padding:16px 8px;font-weight:650}.cat.selected{border-color:var(--blue);background:#eff6ff}.field{padding:13px;margin:10px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}.receipt-preview{width:100%;max-height:230px;object-fit:contain;border-radius:12px;margin-top:10px;background:#f1f5f9}.nav{position:fixed;bottom:0;left:0;right:0;margin:auto;max-width:520px;background:white;border-top:1px solid var(--line);display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav button{flex:1;background:none;border:0;padding:8px;color:var(--muted);font-weight:650}.nav button.active{color:var(--navy);background:#e8eef8;border-radius:12px}.monthbar{display:flex;gap:8px;align-items:center}.monthbar button,.monthbar input{background:white;border:1px solid var(--line);border-radius:12px;padding:11px}.monthbar input{flex:1;font:inherit;text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{padding:14px}.stat small{color:var(--muted)}.stat b{display:block;font-size:20px;margin-top:5px}.list{padding:4px 13px}.tx{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0}.txmain{flex:1;min-width:0}.txmain b,.txmain small{display:block;overflow-wrap:anywhere}.txmain small{color:var(--muted)}.txamount{font-weight:750;white-space:nowrap}.delete{border:0;background:#f1f5f9;border-radius:9px;padding:8px}.receipt-link{font-size:12px;color:var(--blue)}.empty{text-align:center;color:var(--muted);padding:18px}.monthcard{width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin:7px 0}.error{color:#b91c1c;background:#fef2f2;padding:11px;border-radius:12px;margin-top:10px}.success{text-align:center;padding:65px 5px}.success .big{font-size:58px;color:var(--green)}.muted{color:var(--muted);font-size:13px}
+:root{
+  --green:#0b8f5a;--green2:#34c77b;--mint:#e8f8ef;--navy:#12324a;--bg:#f2f7f4;--ink:#10231a;--muted:#6b7f74;--line:#e1ece5;
+  --blue:#0a84ff;--orange:#ff9f0a;--red:#ff453a;--purple:#af52de;--pink:#ff2d55;--teal:#30b0c7;--yellow:#ffd60a
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:calc(14px + env(safe-area-inset-top)) 16px 100px}
+.screen{display:none}.screen.active{display:block}
+
+/* Month bar */
+.monthbar{display:flex;gap:8px;align-items:center}
+.monthbar button,.monthbar input{background:white;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:16px;color:var(--ink)}
+.monthbar button{font-weight:700;color:var(--green)}
+.monthbar input{flex:1;text-align:center;font-weight:600}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(145deg,#0b8f5a 0%,#34c77b 60%,#7be0a8 100%);color:white;padding:24px 22px;border-radius:26px;margin:14px 0 14px;box-shadow:0 12px 28px rgba(11,143,90,.28)}
+.hero small{opacity:.9;font-weight:700;letter-spacing:.08em;font-size:12px}
+.hero .balance{font-size:42px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+.hero .pig{position:absolute;right:14px;top:8px;font-size:64px;opacity:.95;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.hero .coins{position:absolute;right:20px;bottom:8px;font-size:22px;opacity:.9}
+.hero .tag{display:inline-block;margin-top:10px;background:rgba(255,255,255,.22);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:600}
+
+/* Savings goal */
+.goal{background:white;border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:6px;box-shadow:0 4px 14px rgba(16,35,26,.05)}
+.goal .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.goal b{font-size:16px}
+.goal .setbtn{border:0;background:var(--mint);color:var(--green);font-weight:700;border-radius:99px;padding:7px 14px;font-size:13px}
+.bar{height:16px;background:#e6f1ea;border-radius:99px;overflow:hidden;margin:12px 0 8px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--yellow),var(--green2),var(--green));transition:width .6s ease}
+.goal small{color:var(--muted);font-size:13px}
+
+.section{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:22px 4px 10px;text-transform:uppercase}
+
+/* Action buttons */
+.action{width:100%;padding:14px;margin:8px 0;text-align:left;display:flex;align-items:center;gap:14px;background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 3px 10px rgba(16,35,26,.04);color:var(--ink)}
+.action:active{transform:scale(.98)}
+.action .emoji{font-size:26px;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;color:white}
+.action b{display:block;font-size:16px}
+.action small{color:var(--muted);font-size:13px}
+.c-spend .emoji{background:linear-gradient(135deg,#ff9f0a,#ff453a)}
+.c-mom .emoji{background:linear-gradient(135deg,#ff2d55,#ff7aa2)}
+.c-back .emoji{background:linear-gradient(135deg,#af52de,#7d5fff)}
+.c-salary .emoji{background:linear-gradient(135deg,#0b8f5a,#34c77b)}
+.c-home .emoji{background:linear-gradient(135deg,#0a84ff,#30b0c7)}
+
+.card{background:white;border:1px solid var(--line);border-radius:20px}
+
+/* Top bars */
+.top{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+.top button{width:44px;height:44px;border:0;border-radius:14px;background:white;font-size:21px;color:var(--green);box-shadow:0 3px 10px rgba(16,35,26,.06)}
+.top h2{font-size:22px;margin:0;font-weight:800}
+
+/* Amount */
+.amount{background:linear-gradient(145deg,#12324a,#1c5a7a);color:white;border-radius:24px;text-align:center;padding:20px;margin-bottom:12px}
+.amount small{opacity:.8;font-weight:700}
+.amount strong{display:block;font-size:52px;font-weight:800;letter-spacing:-.02em}
+.date{display:block;width:100%;margin:10px auto 16px;padding:12px;border:1px solid var(--line);border-radius:14px;background:white;font-size:16px;text-align:center}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.keypad button{height:60px;border:0;border-radius:18px;background:white;font-size:26px;font-weight:600;box-shadow:0 3px 8px rgba(16,35,26,.06);color:var(--ink)}
+.keypad button:active{background:var(--mint)}
+.primary{width:100%;padding:16px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--green),var(--green2));color:white;font-size:17px;font-weight:700;margin-top:14px;box-shadow:0 8px 18px rgba(11,143,90,.3)}
+.primary:disabled{opacity:.45;box-shadow:none}
+
+/* Categories */
+.categories{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{background:white;border:2px solid var(--line);border-radius:18px;padding:14px 8px;font-weight:650;font-size:15px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px}
+.cat span{font-size:24px}
+.cat.selected{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,white);color:var(--ink)}
+.field{padding:14px;margin:10px 0;background:white;border:1px solid var(--line);border-radius:18px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:var(--muted)}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fafdfb}
+
+/* Nav */
+.nav{position:fixed;bottom:0;left:0;right:0;margin:auto;max-width:520px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav button{flex:1;background:none;border:0;padding:6px;color:var(--muted);font-weight:650;font-size:12px}
+.nav button.active{color:var(--green);background:var(--mint);border-radius:14px}
+
+/* Reports */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{padding:15px;border-radius:20px;color:white}
+.stat small{opacity:.9;font-weight:600}
+.stat b{display:block;font-size:22px;margin-top:5px;font-weight:800}
+.s-salary{background:linear-gradient(135deg,#0b8f5a,#34c77b)}
+.s-home{background:linear-gradient(135deg,#0a84ff,#30b0c7)}
+.s-exp{background:linear-gradient(135deg,#ff9f0a,#ff453a)}
+.s-mom{background:linear-gradient(135deg,#af52de,#ff2d55)}
+.list{padding:4px 14px;background:white;border:1px solid var(--line);border-radius:20px}
+.tx{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.tx:last-child{border:0}
+.txmain{flex:1;min-width:0}
+.txmain b,.txmain small{display:block;overflow-wrap:anywhere}
+.txmain small{color:var(--muted);font-size:13px}
+.txamount{font-weight:800;white-space:nowrap}
+.txamount.plus{color:var(--green)}
+.txamount.minus{color:var(--red)}
+.delete{border:0;background:#fff0ef;color:var(--red);border-radius:10px;padding:8px 10px;font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:18px}
+.monthcard{width:100%;text-align:left;background:white;border:1px solid var(--line);border-left:6px solid var(--green2);border-radius:18px;padding:15px;margin:8px 0;box-shadow:0 3px 10px rgba(16,35,26,.04);color:var(--ink)}
+.monthcard .balance{color:var(--green);font-size:24px;font-weight:800}
+.monthcard small{color:var(--muted)}
+.error{color:#b91c1c;background:#fef2f2;padding:11px;border-radius:12px;margin-top:10px}
+.success{text-align:center;padding:60px 5px}
+.success .big{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green2));color:white;font-size:52px;display:grid;place-items:center;box-shadow:0 12px 26px rgba(11,143,90,.35)}
+.success h2{font-size:26px;margin:6px 0}
+.muted{color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
 <div class="app">
   <section id="home" class="screen active">
     <div class="monthbar"><button onclick="shiftMonth(-1)">‹</button><input id="homeMonth" type="month" onchange="changeMonth(this.value)"><button onclick="shiftMonth(1)">›</button></div>
-    <div class="hero"><small>MONEY I HAVE</small><div class="balance">AED <span id="balance">0.00</span></div></div>
+    <div class="hero">
+      <div class="pig">🐷</div>
+      <small>MONEY I HAVE</small>
+      <div class="balance">AED <span id="balance">0.00</span></div>
+      <div class="tag">💰 Save a little every day</div>
+      <div class="coins">🪙🪙</div>
+    </div>
+
+    <div class="goal">
+      <div class="row"><b>🎯 Savings goal</b><button class="setbtn" onclick="setGoal()">Set goal</button></div>
+      <div class="bar"><i id="goalBar"></i></div>
+      <small id="goalText">Set a goal to start saving.</small>
+    </div>
+
     <div class="section">Expenses</div>
-    <button class="action" onclick="startEntry('Expense')"><span class="emoji">🍽️</span><span><b>Record an expense</b><small>Food, travel, shopping and more</small></span></button>
+    <button class="action c-spend" onclick="startEntry('Expense')"><span class="emoji">🍽️</span><span><b>Record an expense</b><small>Food, travel, shopping and more</small></span></button>
     <div class="section">Other transactions</div>
-    <button class="action" onclick="startEntry('From mom')"><span class="emoji">👩</span><span><b>Mom gave me</b><small>Money received from mom</small></span></button>
-    <button class="action" onclick="startEntry('Back to mom')"><span class="emoji">↩️</span><span><b>I gave back to mom</b><small>Money returned to mom</small></span></button>
-    <button class="action" onclick="startEntry('Income')"><span class="emoji">💼</span><span><b>Salary came</b><small>Record salary or other income</small></span></button>
-    <button class="action" onclick="startEntry('Transfer')"><span class="emoji">🏠</span><span><b>I sent money home</b><small>Family transfer</small></span></button>
-    <div id="owedBox" class="card" style="padding:14px;display:none;margin-top:12px"><b>Amount to give back to mom</b><div id="owed" style="font-size:23px;font-weight:750;margin:5px 0 10px"></div><button class="primary" style="margin:0" onclick="giveAll()">Record full repayment</button></div>
+    <button class="action c-mom" onclick="startEntry('From mom')"><span class="emoji">👩</span><span><b>Mom gave me</b><small>Money received from mom</small></span></button>
+    <button class="action c-back" onclick="startEntry('Back to mom')"><span class="emoji">↩️</span><span><b>I gave back to mom</b><small>Money returned to mom</small></span></button>
+    <button class="action c-salary" onclick="startEntry('Income')"><span class="emoji">💼</span><span><b>Salary came</b><small>Record salary or other income</small></span></button>
+    <button class="action c-home" onclick="startEntry('Transfer')"><span class="emoji">🏠</span><span><b>I sent money home</b><small>Family transfer</small></span></button>
+    <div id="owedBox" class="card" style="padding:14px;display:none;margin-top:12px"><b>Amount to give back to mom</b><div id="owed" style="font-size:23px;font-weight:800;margin:5px 0 10px;color:var(--purple)"></div><button class="primary" style="margin:0" onclick="giveAll()">Record full repayment</button></div>
   </section>
 
   <section id="amountScreen" class="screen">
@@ -35,25 +156,24 @@
 
   <section id="expenseScreen" class="screen">
     <div class="top"><button onclick="show('amountScreen')">←</button><h2>Expense details</h2></div>
-    <p class="muted">Choose a category, describe the purchase and attach a receipt photo if you have one.</p>
+    <p class="muted">Choose a category and describe the purchase.</p>
     <div class="categories" id="categories"></div>
     <div class="field"><label>Description</label><input id="description" maxlength="200" placeholder="Example: Chicken biryani and water"></div>
     <div class="field"><label>Notes (optional)</label><textarea id="notes" rows="2" maxlength="500" placeholder="Additional details"></textarea></div>
-    <div class="field"><label>Receipt photo (optional)</label><input id="receipt" type="file" accept="image/*" capture="environment"><div class="muted">Photo will be compressed before uploading to save time and storage.</div><img id="receiptPreview" class="receipt-preview" style="display:none"></div>
-    <button class="primary" id="saveExpense" onclick="saveExpense()">Save expense</button><div id="expenseError"></div>
+    <button class="primary" id="saveExpense" onclick="saveExpense()">Save expense</button><div id="expenseError" class="muted" style="margin-top:8px"></div>
   </section>
 
-  <section id="doneScreen" class="screen"><div class="success"><div class="big">✓</div><h2>Saved successfully</h2><p class="muted">Your transaction has been recorded.</p><button class="primary" onclick="show('home')">Done</button></div></section>
+  <section id="doneScreen" class="screen"><div class="success"><div class="big">✓</div><h2>Saved successfully</h2><p class="muted">Your transaction has been recorded. 🐷</p><button class="primary" onclick="show('home')">Done</button></div></section>
 
   <section id="reports" class="screen">
     <div class="monthbar"><button onclick="shiftMonth(-1)">‹</button><input id="reportMonth" type="month" onchange="changeMonth(this.value)"><button onclick="shiftMonth(1)">›</button></div>
     <button class="primary" onclick="downloadPdf()" id="pdfButton">Download monthly PDF</button>
-    <div class="hero"><small>MONEY I HAVE</small><div class="balance">AED <span id="balanceReport">0.00</span></div></div>
+    <div class="hero"><div class="pig" style="font-size:52px">💰</div><small>MONEY I HAVE</small><div class="balance">AED <span id="balanceReport">0.00</span></div></div>
     <div class="grid">
-      <div class="stat"><small>Salary</small><b id="income">0.00</b></div>
-      <div class="stat"><small>Sent home</small><b id="transfer">0.00</b></div>
-      <div class="stat"><small>Expenses</small><b id="expenses">0.00</b></div>
-      <div class="stat"><small>Mom gave me</small><b id="fromMom">0.00</b></div>
+      <div class="stat s-salary"><small>💼 Salary</small><b id="income">0.00</b></div>
+      <div class="stat s-home"><small>🏠 Sent home</small><b id="transfer">0.00</b></div>
+      <div class="stat s-exp"><small>🛍️ Expenses</small><b id="expenses">0.00</b></div>
+      <div class="stat s-mom"><small>👩 Mom gave me</small><b id="fromMom">0.00</b></div>
     </div>
     <div class="section">Where my money went</div><div class="list" id="categoryReport"></div>
     <div class="section">Transactions</div><div class="list" id="transactionList"></div>
@@ -64,35 +184,40 @@
 <nav class="nav"><button id="navHome" class="active" onclick="show('home')">🏠<br>Home</button><button id="navMonths" onclick="show('months')">📅<br>Months</button><button id="navReports" onclick="show('reports')">📊<br>Reports</button></nav>
 <script>
 /* 1. Paste your deployed Apps Script /exec URL between the quotes below. */
-const API_URL = 'https://script.google.com/macros/s/AKfycbxz_Go_fFi8C4ZG-BqjBMG346O5UZnh7uVJjF385UECYBFWOWOXRrP-FDfR8KNswDx7/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxn4JJclbzPyFn0sqY-YqDBdxxCMbVasdm_3wd91ynFQHs4w3zkQ1BtHv5uMC_r5_1X/exec';
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const today = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-let month=today.slice(0,7),entryType='Expense',amount='',selectedCategory='',owed=0,busy=false;
+let month=today.slice(0,7),entryType='Expense',amount='',selectedCategory='',owed=0,busy=false,lastLeft=0;
 const categories=['Tea','Chicken Biryani','Beef Biryani','Other Food','Travel','Shopping','Bills','Bank / ATM','Bank / fees','Social','Clothing care','Personal care','Other'];
+const catStyle={'Tea':['🍵','#30b0c7'],'Chicken Biryani':['🍗','#ff9f0a'],'Beef Biryani':['🍛','#ff453a'],'Other Food':['🍽️','#ff7a45'],'Travel':['🚗','#0a84ff'],'Shopping':['🛍️','#af52de'],'Bills':['🧾','#5e5ce6'],'Bank / ATM':['🏧','#0b8f5a'],'Bank / fees':['🏦','#6b7f74'],'Social':['🎉','#ff2d55'],'Clothing care':['👔','#00b8d9'],'Personal care':['🧴','#ff6fa5'],'Other':['📦','#8e8e93']};
 const titles={'Expense':'How much did you spend?','From mom':'How much did mom give?','Back to mom':'How much did you give back?','Income':'How much is your salary?','Transfer':'How much did you send home?'};
+
 function checkApi(){if(API_URL.includes('PASTE_'))throw Error('First paste your Apps Script web app URL into API_URL in index.html.');}
 function jsonp(action,params={}){checkApi();return new Promise((resolve,reject)=>{const cb='cb_'+Date.now()+'_'+Math.random().toString(36).slice(2);const s=document.createElement('script');const q=new URLSearchParams({action,callback:cb,...params});const timer=setTimeout(()=>{clean();reject(Error('The server took too long. Please try again.'));},30000);function clean(){clearTimeout(timer);delete window[cb];s.remove();}window[cb]=data=>{clean();if(data&&data.error)reject(Error(data.error));else resolve(data);};s.onerror=()=>{clean();reject(Error('Could not connect to Google Apps Script. Check the deployment URL and access setting.'));};s.src=API_URL+'?'+q.toString();document.body.appendChild(s);});}
 function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));$('navHome').classList.toggle('active',id==='home');$('navMonths').classList.toggle('active',id==='months');$('navReports').classList.toggle('active',id==='reports');$('navHome').style.display=['amountScreen','expenseScreen','doneScreen'].includes(id)?'none':'';window.scrollTo(0,0);if(id==='home')refresh();if(id==='reports')loadReport();if(id==='months')loadMonths();}
 function setMonth(v){if(!/^\d{4}-\d{2}$/.test(v))return;month=v;$('homeMonth').value=month;$('reportMonth').value=month;if($('reports').classList.contains('active'))loadReport();else refresh();}
 function changeMonth(v){setMonth(v);}
 function shiftMonth(n){let d=new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-1+n,1);setMonth(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
-function startEntry(t){entryType=t;amount='';selectedCategory='';$('amountTitle').textContent=titles[t];$('amountText').textContent='0';$('amountNext').disabled=true;$('entryDate').value=month===today.slice(0,7)?today:month+'-01';$('description').value='';$('notes').value='';$('receipt').value='';$('receiptPreview').style.display='none';$('expenseError').textContent='';show('amountScreen');}
+function startEntry(t){entryType=t;amount='';selectedCategory='';$('amountTitle').textContent=titles[t];$('amountText').textContent='0';$('amountNext').disabled=true;$('entryDate').value=month===today.slice(0,7)?today:month+'-01';$('description').value='';$('notes').value='';$('expenseError').textContent='';document.querySelectorAll('.cat').forEach(x=>x.classList.remove('selected'));show('amountScreen');}
 function key(k){if(k==='del')amount=amount.slice(0,-1);else if(k==='.') {if(!amount.includes('.'))amount=(amount||'0')+'.';}else if(!(amount.includes('.')&&amount.split('.')[1].length>=2)&&amount.replace('.','').length<8)amount=amount==='0'?k:amount+k;$('amountText').textContent=amount||'0';$('amountNext').disabled=!(Number(amount)>0);}
 ['1','2','3','4','5','6','7','8','9','.','0','del'].forEach(k=>{let b=document.createElement('button');b.textContent=k==='del'?'⌫':k;b.onclick=()=>key(k);$('keypad').appendChild(b);});
 function nextStep(){if(!(Number(amount)>0))return;if(entryType==='Expense')show('expenseScreen');else saveTransaction('Other','');}
-categories.forEach(c=>{let b=document.createElement('button');b.className='cat';b.textContent=c;b.onclick=()=>{selectedCategory=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');if(c!=='Other'&&c!=='Other Food')$('description').value=c;else $('description').value='';};$('categories').appendChild(b);});
-$('receipt').addEventListener('change',()=>{const f=$('receipt').files[0];if(!f)return;const u=URL.createObjectURL(f);$('receiptPreview').src=u;$('receiptPreview').style.display='block';});
-function imageToJpeg(file){return new Promise((resolve,reject)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{let w=img.width,h=img.height,max=1400;if(w>max||h>max){let scale=max/Math.max(w,h);w=Math.round(w*scale);h=Math.round(h*scale);}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);resolve(c.toDataURL('image/jpeg',0.72).split(',')[1]);};img.onerror=()=>{URL.revokeObjectURL(u);reject(Error('Could not read that image.'));};img.src=u;});}
-async function uploadReceipt(file){const uploadId='receipt_'+Date.now()+'_'+Math.random().toString(36).slice(2);const base64=await imageToJpeg(file);const body=new URLSearchParams({uploadId,filename:file.name.replace(/[^a-zA-Z0-9._-]/g,'_'),mimeType:'image/jpeg',base64});await fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body});for(let i=0;i<24;i++){await new Promise(r=>setTimeout(r,1500));const r=await jsonp('uploadStatus',{uploadId});if(r.status==='done')return r.url;if(r.status==='error')throw Error(r.error||'Receipt upload failed.');}throw Error('Receipt upload is taking too long. Check your Google Drive before retrying.');}
-async function saveExpense(){if(!selectedCategory){$('expenseError').textContent='Please choose a category.';return;}if(!$('description').value.trim()){$('expenseError').textContent='Please enter a description.';return;}const b=$('saveExpense');b.disabled=true;b.textContent='Saving...';try{let receiptUrl='';const f=$('receipt').files[0];if(f){$('expenseError').textContent='Uploading receipt photo...';receiptUrl=await uploadReceipt(f);}await saveTransaction(selectedCategory,$('description').value.trim(),receiptUrl,$('notes').value.trim());}catch(e){$('expenseError').textContent=e.message||'Could not save.';}finally{b.disabled=false;b.textContent='Save expense';}}
+categories.forEach(c=>{const st=catStyle[c]||['📦','#8e8e93'];let b=document.createElement('button');b.className='cat';b.style.setProperty('--c',st[1]);b.innerHTML='<span>'+st[0]+'</span>'+c;b.onclick=()=>{selectedCategory=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');if(c!=='Other'&&c!=='Other Food')$('description').value=c;else $('description').value='';};$('categories').appendChild(b);});
+async function saveExpense(){if(!selectedCategory){$('expenseError').textContent='Please choose a category.';return;}if(!$('description').value.trim()){$('expenseError').textContent='Please enter a description.';return;}const b=$('saveExpense');b.disabled=true;b.textContent='Saving...';try{await saveTransaction(selectedCategory,$('description').value.trim(),'',$('notes').value.trim());}catch(e){$('expenseError').textContent=e.message||'Could not save.';}finally{b.disabled=false;b.textContent='Save expense';}}
 async function saveTransaction(category,description,receiptUrl='',notes=''){if(busy)return;busy=true;try{await jsonp('add',{data:JSON.stringify({date:$('entryDate').value||today,type:entryType,amount,description,category,notes,receiptUrl})});show('doneScreen');}catch(e){alert(e.message);}finally{busy=false;}}
-async function refresh(){try{const d=await jsonp('dashboard',{month});$('balance').textContent=fmt(d.left);owed=d.owedToMom||0;$('owedBox').style.display=owed>0?'block':'none';$('owed').textContent='AED '+fmt(owed);}catch(e){console.error(e);}}
-async function loadReport(){try{const d=await jsonp('dashboard',{month});$('balanceReport').textContent=fmt(d.left);$('income').textContent=fmt(d.income);$('transfer').textContent=fmt(d.transfer);$('expenses').textContent=fmt(d.expenses);$('fromMom').textContent=fmt(d.fromMom);owed=d.owedToMom||0;$('categoryReport').innerHTML=d.categories.map(x=>`<div class="tx"><div class="txmain"><b>${esc(x.name)}</b></div><span class="txamount">${fmt(x.amount)}</span></div>`).join('')||'<div class="empty">No spending yet</div>';$('transactionList').innerHTML=d.recent.map(x=>`<div class="tx"><div class="txmain"><b>${esc(x.description||x.category||x.type)}</b><small>${esc(x.date)} · ${esc(x.time||'')}</small><small>${esc(x.category||x.type)}</small>${x.receiptUrl?`<a class="receipt-link" href="${esc(x.receiptUrl)}" target="_blank" rel="noopener">View receipt photo</a>`:''}</div><span class="txamount">${x.type==='Income'||x.type==='From mom'?'+':''}${fmt(x.amount)}</span><button class="delete" onclick="deleteTx(${Number(x.row)})">✕</button></div>`).join('')||'<div class="empty">Nothing recorded yet</div>';}catch(e){alert(e.message);}}
+
+/* Savings goal (saved only on this device/browser) */
+function getGoal(){try{return Number(localStorage.getItem('savingsGoal'))||0;}catch(e){return 0;}}
+function setGoal(){const cur=getGoal();const v=prompt('How much do you want to save? (AED)',cur||'');if(v===null)return;const n=Number(String(v).replace(/,/g,''));if(!(n>0)){try{localStorage.removeItem('savingsGoal');}catch(e){}}else{try{localStorage.setItem('savingsGoal',String(n));}catch(e){}}updateGoal(lastLeft);}
+function updateGoal(left){lastLeft=left;const g=getGoal();if(!(g>0)){$('goalBar').style.width='0%';$('goalText').textContent='Set a goal to start saving.';return;}const pct=Math.max(0,Math.min(100,(left/g)*100));$('goalBar').style.width=pct.toFixed(0)+'%';$('goalText').textContent=left>=g?'🎉 Goal reached! You have AED '+fmt(left)+' of AED '+fmt(g):'AED '+fmt(Math.max(left,0))+' of AED '+fmt(g)+' ('+pct.toFixed(0)+'%) · AED '+fmt(g-Math.max(left,0))+' to go';}
+
+async function refresh(){try{const d=await jsonp('dashboard',{month});$('balance').textContent=fmt(d.left);owed=d.owedToMom||0;$('owedBox').style.display=owed>0?'block':'none';$('owed').textContent='AED '+fmt(owed);updateGoal(d.left);}catch(e){console.error(e);}}
+async function loadReport(){try{const d=await jsonp('dashboard',{month});$('balanceReport').textContent=fmt(d.left);$('income').textContent=fmt(d.income);$('transfer').textContent=fmt(d.transfer);$('expenses').textContent=fmt(d.expenses);$('fromMom').textContent=fmt(d.fromMom);owed=d.owedToMom||0;$('categoryReport').innerHTML=d.categories.map(x=>{const st=catStyle[x.name]||['📦','#8e8e93'];return `<div class="tx"><div class="txmain"><b>${st[0]} ${esc(x.name)}</b></div><span class="txamount minus">${fmt(x.amount)}</span></div>`;}).join('')||'<div class="empty">No spending yet</div>';$('transactionList').innerHTML=d.recent.map(x=>{const plus=x.type==='Income'||x.type==='From mom';return `<div class="tx"><div class="txmain"><b>${esc(x.description||x.category||x.type)}</b><small>${esc(x.date)} · ${esc(x.time||'')}</small><small>${esc(x.category||x.type)}</small></div><span class="txamount ${plus?'plus':'minus'}">${plus?'+':''}${fmt(x.amount)}</span><button class="delete" onclick="deleteTx(${Number(x.row)})">✕</button></div>`;}).join('')||'<div class="empty">Nothing recorded yet</div>';}catch(e){alert(e.message);}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function deleteTx(row){if(!confirm('Delete this transaction?'))return;try{await jsonp('delete',{row,month});loadReport();}catch(e){alert(e.message);}}
 async function giveAll(){if(owed<=0||!confirm('Record repayment of AED '+fmt(owed)+'?'))return;try{await jsonp('add',{data:JSON.stringify({date:today,type:'Back to mom',amount:owed})});refresh();}catch(e){alert(e.message);}}
-async function loadMonths(){try{const a=await jsonp('months');$('monthList').innerHTML=a.map(m=>`<button class="monthcard" onclick="setMonth('${m.month}');show('reports')"><b>${esc(m.label)}</b><div class="balance" style="font-size:24px">AED ${fmt(m.left)}</div><small>Salary ${fmt(m.income)} · Spent ${fmt(m.expenses)} · Sent home ${fmt(m.transfer)}</small></button>`).join('')||'<div class="empty">No months recorded.</div>';}catch(e){$('monthList').textContent=e.message;}}
+async function loadMonths(){try{const a=await jsonp('months');$('monthList').innerHTML=a.map(m=>`<button class="monthcard" onclick="setMonth('${m.month}');show('reports')"><b>${esc(m.label)}</b><div class="balance">AED ${fmt(m.left)}</div><small>Salary ${fmt(m.income)} · Spent ${fmt(m.expenses)} · Sent home ${fmt(m.transfer)}</small></button>`).join('')||'<div class="empty">No months recorded.</div>';}catch(e){$('monthList').textContent=e.message;}}
 async function downloadPdf(){const b=$('pdfButton');b.disabled=true;b.textContent='Preparing PDF...';try{const r=await jsonp('pdf',{month});const raw=atob(r.base64),a=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)a[i]=raw.charCodeAt(i);const url=URL.createObjectURL(new Blob([a],{type:'application/pdf'}));const link=document.createElement('a');link.href=url;link.download=r.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){alert(e.message);}finally{b.disabled=false;b.textContent='Download monthly PDF';}}
 $('homeMonth').value=month;$('reportMonth').value=month;refresh();
 </script>
